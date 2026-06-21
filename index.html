@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Lịch Âm Dương – Lịch Vạn Niên</title>
+    <meta
+      name="description"
+      content="Lịch âm dương, can chi, tiết khí, giờ hoàng đạo, ngày ăn chay và đếm ngược Tết Nguyên Đán. Cài đặt được, dùng ngoại tuyến."
+    />
+    <meta
+      name="theme-color"
+      content="#8C1D14"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#18120F"
+      media="(prefers-color-scheme: dark)"
+    />
+
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" sizes="32x32" href="icons/favicon-32.png" />
+    <link rel="icon" sizes="16x16" href="icons/favicon-16.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Lịch Âm Dương" />
+    <meta name="mobile-web-app-capable" content="yes" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/print.css" media="print" />
+  </head>
+  <body>
+    <!-- ============================= ICON SPRITE ============================= -->
+    <svg style="display: none" aria-hidden="true">
+      <symbol id="icon-logo" viewBox="0 0 24 24">
+        <path
+          d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"
+          fill="currentColor"
+          stroke="none"
+        />
+        <path
+          d="M18.6 2.6l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2Z"
+          fill="currentColor"
+          stroke="none"
+        />
+      </symbol>
+      <symbol id="icon-sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4.2" />
+        <path
+          d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"
+        />
+      </symbol>
+      <symbol id="icon-moon" viewBox="0 0 24 24">
+        <path
+          d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"
+          fill="currentColor"
+          stroke="none"
+        />
+      </symbol>
+      <symbol id="icon-contrast" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="icon-chevron-left" viewBox="0 0 24 24">
+        <path d="M15 18l-6-6 6-6" />
+      </symbol>
+      <symbol id="icon-chevron-right" viewBox="0 0 24 24">
+        <path d="M9 18l6-6-6-6" />
+      </symbol>
+      <symbol id="icon-expand-more" viewBox="0 0 24 24">
+        <path d="M6 9.5l6 6 6-6" />
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </symbol>
+      <symbol id="icon-settings" viewBox="0 0 24 24">
+        <path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h13M17 17h3" />
+        <circle cx="13" cy="7" r="2" fill="currentColor" stroke="none" />
+        <circle cx="9" cy="12" r="2" fill="currentColor" stroke="none" />
+        <circle cx="15" cy="17" r="2" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="icon-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <ellipse cx="12" cy="12" rx="4" ry="9" />
+        <path d="M3.3 9h17.4M3.3 15h17.4" />
+      </symbol>
+      <symbol id="icon-bell" viewBox="0 0 24 24">
+        <path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15L6 16Z" />
+        <path d="M9.5 19a2.5 2.5 0 0 0 5 0" />
+      </symbol>
+      <symbol id="icon-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 11v5.3" />
+        <circle cx="12" cy="7.6" r="1.1" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="icon-leaf" viewBox="0 0 24 24">
+        <path
+          d="M5 19c8 0 14-6 14-14V3h-2C9 3 5 9 5 17v2Z"
+          fill="currentColor"
+          stroke="none"
+        />
+      </symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7.5V12l3.5 2" />
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="M5 13l4 4L19 7" />
+      </symbol>
+      <symbol id="icon-check-circle" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M8 12.5l2.5 2.5L16 9.5" />
+      </symbol>
+      <symbol id="icon-calendar" viewBox="0 0 24 24">
+        <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+        <path d="M3.5 9.5h17M8 3v3.6M16 3v3.6" />
+      </symbol>
+      <symbol id="icon-today" viewBox="0 0 24 24">
+        <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+        <path d="M3.5 9.5h17M8 3v3.6M16 3v3.6" />
+        <circle cx="12" cy="15" r="2.3" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24">
+        <path d="M12 3v12m0 0-4.2-4.2M12 15l4.2-4.2" />
+        <path
+          d="M4.5 16.5V19a1.5 1.5 0 0 0 1.5 1.5h12a1.5 1.5 0 0 0 1.5-1.5v-2.5"
+        />
+      </symbol>
+      <symbol id="icon-share" viewBox="0 0 24 24">
+        <circle cx="18" cy="5" r="2.2" />
+        <circle cx="6" cy="12" r="2.2" />
+        <circle cx="18" cy="19" r="2.2" />
+        <path d="M8 10.8 16 6.2M8 13.2l8 4.6" />
+      </symbol>
+      <symbol id="icon-print" viewBox="0 0 24 24">
+        <rect x="6" y="9" width="12" height="7.5" rx="1.2" />
+        <path d="M7.5 9V4h9v5M7.5 16.5V20h9v-3.5" />
+      </symbol>
+      <symbol id="icon-sparkle" viewBox="0 0 24 24">
+        <path
+          d="M12 2l1.9 6.6 6.6 1.9-6.6 1.9L12 19l-1.9-6.6-6.6-1.9 6.6-1.9L12 2Z"
+          fill="currentColor"
+          stroke="none"
+        />
+      </symbol>
+      <symbol id="icon-arrow-back" viewBox="0 0 24 24">
+        <path d="M19 12H5m6-7-7 7 7 7" />
+      </symbol>
+      <symbol id="icon-envelope" viewBox="0 0 24 24">
+        <rect
+          x="3.5"
+          y="6.5"
+          width="17"
+          height="13"
+          rx="1.6"
+          fill="currentColor"
+          stroke="none"
+          opacity="0.16"
+        />
+        <rect x="3.5" y="6.5" width="17" height="13" rx="1.6" />
+        <path d="M3.5 7.2 12 13.5l8.5-6.3" />
+        <circle cx="12" cy="11.6" r="1.6" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="icon-minus" viewBox="0 0 24 24"><path d="M5 12h14" /></symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" />
+      </symbol>
+    </svg>
+
+    <!-- ============================= SPLASH ============================= -->
+    <div class="splash" id="splash">
+      <div class="splash__logo">
+        <svg class="icon icon-lg"><use href="#icon-logo" /></svg>
+      </div>
+      <div class="spinner" role="status" aria-label="Loading"></div>
+    </div>
+
+    <div class="scrim" id="scrim"></div>
+
+    <div class="app-shell">
+      <!-- ============================= TOP APP BAR ============================= -->
+      <header class="top-app-bar">
+        <div class="top-app-bar__brand">
+          <div class="top-app-bar__logo">
+            <svg class="icon"><use href="#icon-logo" /></svg>
+          </div>
+          <div class="top-app-bar__titles">
+            <span class="top-app-bar__title" data-i18n="appName"
+              >Lịch Âm Dương</span
+            >
+            <span class="top-app-bar__subtitle" data-i18n="appTagline"
+              >Lịch Vạn Niên</span
+            >
+          </div>
+        </div>
+        <div class="top-app-bar__spacer"></div>
+        <div class="top-app-bar__actions">
+          <div
+            class="segmented"
+            id="langSegmented"
+            role="radiogroup"
+            aria-label="Language"
+          >
+            <button
+              class="segmented__btn"
+              role="radio"
+              data-lang="vi"
+              aria-checked="true"
+            >
+              VI
+            </button>
+            <button
+              class="segmented__btn"
+              role="radio"
+              data-lang="en"
+              aria-checked="false"
+            >
+              EN
+            </button>
+          </div>
+          <button
+            class="icon-btn"
+            id="themeToggleBtn"
+            data-i18n-aria="settingsTheme"
+            aria-label="Theme"
+          >
+            <svg class="icon" id="themeIcon"><use href="#icon-contrast" /></svg>
+          </button>
+          <button
+            class="icon-btn"
+            id="openSettingsBtn"
+            data-i18n-aria="settingsTitle"
+            aria-label="Settings"
+          >
+            <svg class="icon"><use href="#icon-settings" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- ============================= MAIN ============================= -->
+      <main class="main-content" id="main">
+        <!-- Tet countdown -->
+        <section class="tet-card" id="tetCard" aria-live="off">
+          <div class="tet-card__head">
+            <svg class="icon"><use href="#icon-sparkle" /></svg>
+            <span class="title-m" data-i18n="tetCountdownTitle"
+              >Đếm ngược Tết Nguyên Đán</span
+            >
+            <svg class="icon" style="margin-left: auto; opacity: 0.85">
+              <use href="#icon-envelope" />
+            </svg>
+          </div>
+          <div class="tet-card__row" id="tetRow">
+            <div
+              class="skeleton skel-block"
+              style="height: 64px; border-radius: 16px; flex: 1 1 100%"
+            ></div>
+          </div>
+          <div class="tet-card__sub" id="tetSub"></div>
+        </section>
+
+        <!-- Today summary -->
+        <section class="card card-elevated today-card" id="todayCard">
+          <div class="skeleton-wrap" id="todaySkeleton">
+            <div
+              class="skeleton skel-line"
+              style="width: 55%; margin-bottom: 12px"
+            ></div>
+            <div
+              class="skeleton skel-line"
+              style="width: 40%; margin-bottom: 18px"
+            ></div>
+            <div class="info-grid">
+              <div class="skeleton" style="height: 54px"></div>
+              <div class="skeleton" style="height: 54px"></div>
+              <div class="skeleton" style="height: 54px"></div>
+              <div class="skeleton" style="height: 54px"></div>
+            </div>
+          </div>
+          <div class="real-wrap hidden" id="todayReal">
+            <div class="today-card__top">
+              <div>
+                <div class="label-m text-on-variant" data-i18n="todayLabel">
+                  Hôm nay
+                </div>
+                <div class="headline-s today-card__solar" id="todaySolarText">
+                  —
+                </div>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  align-items: flex-end;
+                  gap: 8px;
+                "
+              >
+                <div class="today-card__lunar-chip">
+                  <svg class="icon icon-sm"><use href="#icon-moon" /></svg>
+                  <span id="todayLunarText" class="label-l">—</span>
+                </div>
+                <div class="clock-display" id="clockDisplay">00:00:00</div>
+              </div>
+            </div>
+            <div class="info-grid">
+              <div class="info-pill">
+                <span class="info-pill__label" data-i18n="canChiDay">Ngày</span>
+                <span class="info-pill__value" id="pillDayCanChi">—</span>
+              </div>
+              <div class="info-pill">
+                <span class="info-pill__label" data-i18n="canChiMonth"
+                  >Tháng</span
+                >
+                <span class="info-pill__value" id="pillMonthCanChi">—</span>
+              </div>
+              <div class="info-pill">
+                <span class="info-pill__label" data-i18n="canChiYear">Năm</span>
+                <span class="info-pill__value" id="pillYearCanChi">—</span>
+              </div>
+              <div class="info-pill">
+                <span class="info-pill__label" data-i18n="solarTerm"
+                  >Tiết khí</span
+                >
+                <span class="info-pill__value" id="pillSolarTerm">—</span>
+              </div>
+            </div>
+            <div class="veg-banner" id="vegBanner" style="display: none">
+              <svg class="icon"><use href="#icon-leaf" /></svg>
+              <span data-i18n="vegetarianDayDesc"
+                >Ngày chay theo truyền thống Phật giáo</span
+              >
+            </div>
+            <div class="next-veg-row" id="nextVegRow" style="display: none">
+              <svg class="icon icon-sm"><use href="#icon-leaf" /></svg>
+              <span id="nextVegText" class="body-s text-on-variant"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Calendar + Detail -->
+        <div class="layout-grid">
+          <section class="card card-elevated cal-card" id="calCard">
+            <div class="cal-nav">
+              <button
+                class="icon-btn"
+                id="prevMonthBtn"
+                data-i18n-aria="prevMonth"
+                aria-label="Previous month"
+              >
+                <svg class="icon"><use href="#icon-chevron-left" /></svg>
+              </button>
+              <button class="cal-nav__title" id="monthPickerBtn">
+                <span class="title-m" id="calTitleText">—</span>
+                <svg class="icon icon-sm"><use href="#icon-expand-more" /></svg>
+              </button>
+              <div class="cal-nav__actions">
+                <button
+                  class="icon-btn"
+                  id="todayJumpBtn"
+                  data-i18n-aria="jumpToday"
+                  aria-label="Today"
+                >
+                  <svg class="icon"><use href="#icon-today" /></svg>
+                </button>
+                <button
+                  class="icon-btn"
+                  id="nextMonthBtn"
+                  data-i18n-aria="nextMonth"
+                  aria-label="Next month"
+                >
+                  <svg class="icon"><use href="#icon-chevron-right" /></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="weekday-row" id="weekdayRow"></div>
+            <div class="cal-grid" id="calGrid">
+              <!-- Skeleton placeholder shown until JS computes the real month grid -->
+              <div class="skeleton" style="aspect-ratio: 1/1"></div>
+              <div class="skeleton" style="aspect-ratio: 1/1"></div>
+              <div class="skeleton" style="aspect-ratio: 1/1"></div>
+              <div class="skeleton" style="aspect-ratio: 1/1"></div>
+              <div class="skeleton" style="aspect-ratio: 1/1"></div>
+              <div class="skeleton" style="aspect-ratio: 1/1"></div>
+              <div class="skeleton" style="aspect-ratio: 1/1"></div>
+              <div class="skeleton" style="aspect-ratio: 1/1"></div>
+              <div class="skeleton" style="aspect-ratio: 1/1"></div>
+              <div class="skeleton" style="aspect-ratio: 1/1"></div>
+              <div class="skeleton" style="aspect-ratio: 1/1"></div>
+              <div class="skeleton" style="aspect-ratio: 1/1"></div>
+              <div class="skeleton" style="aspect-ratio: 1/1"></div>
+              <div class="skeleton" style="aspect-ratio: 1/1"></div>
+              <div class="skeleton" style="aspect-ratio: 1/1"></div>
+              <div class="skeleton" style="aspect-ratio: 1/1"></div>
+              <div class="skeleton" style="aspect-ratio: 1/1"></div>
+              <div class="skeleton" style="aspect-ratio: 1/1"></div>
+              <div class="skeleton" style="aspect-ratio: 1/1"></div>
+              <div class="skeleton" style="aspect-ratio: 1/1"></div>
+              <div class="skeleton" style="aspect-ratio: 1/1"></div>
+            </div>
+
+            <div class="cal-legend">
+              <span class="cal-legend__item"
+                ><span
+                  class="cal-legend__swatch"
+                  style="background: var(--primary)"
+                ></span
+                ><span data-i18n="legendToday">Hôm nay</span></span
+              >
+              <span class="cal-legend__item"
+                ><span
+                  class="cal-legend__swatch"
+                  style="background: var(--success)"
+                ></span
+                ><span data-i18n="legendVegetarian">Ngày ăn chay</span></span
+              >
+            </div>
+          </section>
+
+          <aside class="card card-elevated detail-card" id="detailCard">
+            <div class="detail-card__header">
+              <span class="title-l" data-i18n="dayDetailsTitle"
+                >Chi tiết ngày</span
+              >
+              <span
+                class="badge hidden"
+                id="detailTodayBadge"
+                data-i18n="todayBadge"
+                >Hôm nay</span
+              >
+            </div>
+
+            <div>
+              <div class="label-m text-on-variant" data-i18n="solarDate">
+                Ngày dương
+              </div>
+              <div class="title-l" id="detailSolar">—</div>
+            </div>
+            <div>
+              <div class="label-m text-on-variant" data-i18n="lunarDate">
+                Ngày âm
+              </div>
+              <div class="title-l" id="detailLunar">—</div>
+            </div>
+
+            <div class="canchi-row">
+              <div class="canchi-pill">
+                <div class="canchi-pill__label" data-i18n="canChiYear">Năm</div>
+                <div class="canchi-pill__value" id="detailCanChiYear">—</div>
+              </div>
+              <div class="canchi-pill">
+                <div class="canchi-pill__label" data-i18n="canChiMonth">
+                  Tháng
+                </div>
+                <div class="canchi-pill__value" id="detailCanChiMonth">—</div>
+              </div>
+              <div class="canchi-pill">
+                <div class="canchi-pill__label" data-i18n="canChiDay">Ngày</div>
+                <div class="canchi-pill__value" id="detailCanChiDay">—</div>
+                <div class="canchi-pill__zodiac" id="detailZodiac">—</div>
+              </div>
+              <div class="canchi-pill">
+                <div class="canchi-pill__label" data-i18n="solarTerm">
+                  Tiết khí
+                </div>
+                <div class="canchi-pill__value" id="detailSolarTerm">—</div>
+              </div>
+            </div>
+
+            <div class="veg-banner hidden" id="detailVegBanner">
+              <svg class="icon"><use href="#icon-leaf" /></svg>
+              <span data-i18n="vegetarianDayDesc"
+                >Ngày chay theo truyền thống Phật giáo</span
+              >
+            </div>
+
+            <div>
+              <div class="flex-row gap-8" style="margin-bottom: 10px">
+                <svg class="icon icon-sm text-on-variant">
+                  <use href="#icon-clock" />
+                </svg>
+                <span class="title-s" data-i18n="auspiciousHours"
+                  >Giờ hoàng đạo</span
+                >
+              </div>
+              <div class="hours-grid" id="hoursGrid"></div>
+            </div>
+          </aside>
+        </div>
+      </main>
+
+      <footer class="app-footer">
+        <div class="flex-row gap-8" style="justify-content: center">
+          <svg class="icon icon-sm"><use href="#icon-logo" /></svg>
+          <span data-i18n="appNameFull">Lịch Âm Dương</span>
+        </div>
+        <div>
+          <span data-i18n="authorLine">Tạo bởi</span>
+          <strong>trongsigmaprovip</strong>
+        </div>
+        <div data-i18n="aiLine">
+          Thực hiện với sự hỗ trợ của Claude AI (Anthropic)
+        </div>
+        <div class="app-footer__links">
+          <a
+            href="#"
+            id="footerInstallLink"
+            class="hidden"
+            data-i18n="installApp"
+            >Cài đặt ứng dụng</a
+          >
+          <button id="footerAboutBtn" data-i18n="navAbout">Giới thiệu</button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ============================= SETTINGS DIALOG ============================= -->
+    <div
+      class="dialog"
+      id="settingsDialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="settingsDialogTitle"
+    >
+      <div class="dialog__header">
+        <span class="title-l" id="settingsDialogTitle" data-i18n="settingsTitle"
+          >Cài đặt</span
+        >
+        <button
+          class="icon-btn"
+          id="closeSettingsBtn"
+          data-i18n-aria="close"
+          aria-label="Close"
+        >
+          <svg class="icon"><use href="#icon-close" /></svg>
+        </button>
+      </div>
+      <div class="dialog__body">
+        <div class="setting-group">
+          <span class="title-s" data-i18n="settingsLanguage">Ngôn ngữ</span>
+          <div
+            class="segmented"
+            id="langSegmented2"
+            role="radiogroup"
+            aria-label="Language"
+            style="display: grid; grid-template-columns: repeat(2, 1fr)"
+          >
+            <button
+              class="segmented__btn"
+              role="radio"
+              data-lang="vi"
+              aria-checked="true"
+            >
+              <svg class="icon icon-sm"><use href="#icon-globe" /></svg>Tiếng
+              Việt
+            </button>
+            <button
+              class="segmented__btn"
+              role="radio"
+              data-lang="en"
+              aria-checked="false"
+            >
+              <svg class="icon icon-sm"><use href="#icon-globe" /></svg>English
+            </button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <span class="title-s" data-i18n="settingsTheme">Giao diện</span>
+          <div
+            class="segmented"
+            id="themeSegmented"
+            role="radiogroup"
+            aria-label="Theme"
+            style="display: grid; grid-template-columns: repeat(3, 1fr)"
+          >
+            <button
+              class="segmented__btn"
+              role="radio"
+              data-theme-choice="light"
+              aria-checked="false"
+            >
+              <svg class="icon icon-sm"><use href="#icon-sun" /></svg
+              ><span data-i18n="themeLight">Sáng</span>
+            </button>
+            <button
+              class="segmented__btn"
+              role="radio"
+              data-theme-choice="dark"
+              aria-checked="false"
+            >
+              <svg class="icon icon-sm"><use href="#icon-moon" /></svg
+              ><span data-i18n="themeDark">Tối</span>
+            </button>
+            <button
+              class="segmented__btn"
+              role="radio"
+              data-theme-choice="system"
+              aria-checked="true"
+            >
+              <svg class="icon icon-sm"><use href="#icon-contrast" /></svg
+              ><span data-i18n="themeSystem">Hệ thống</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <div class="setting-row">
+            <div class="setting-row__text">
+              <span class="title-s" data-i18n="settingsVegetarianReminder"
+                >Nhắc ngày ăn chay</span
+              >
+              <span
+                class="body-s text-on-variant"
+                data-i18n="settingsVegetarianReminderDesc"
+                >Nhận thông báo khi đến ngày ăn chay</span
+              >
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="vegReminderToggle" />
+              <span class="switch__track"></span>
+              <span class="switch__knob"></span>
+            </label>
+          </div>
+          <span
+            class="body-s text-error hidden"
+            id="notifWarning"
+            data-i18n="settingsNotifPermissionNeeded"
+          ></span>
+        </div>
+
+        <div class="setting-group">
+          <span class="title-s" data-i18n="settingsVegetarianSchedule"
+            >Lịch ăn chay</span
+          >
+          <div
+            class="segmented"
+            id="vegScheduleSegmented"
+            role="radiogroup"
+            aria-label="Vegetarian schedule"
+            style="display: grid; grid-template-columns: repeat(2, 1fr)"
+          >
+            <button
+              class="segmented__btn"
+              role="radio"
+              data-schedule="2"
+              aria-checked="false"
+              data-i18n="schedule2"
+            >
+              2 ngày / tháng
+            </button>
+            <button
+              class="segmented__btn"
+              role="radio"
+              data-schedule="10"
+              aria-checked="true"
+              data-i18n="schedule10"
+            >
+              10 ngày / tháng
+            </button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <button
+            class="btn btn-tonal hidden"
+            id="installBtnDialog"
+            style="width: 100%"
+          >
+            <svg class="icon"><use href="#icon-download" /></svg>
+            <span data-i18n="installApp">Cài đặt ứng dụng</span>
+          </button>
+        </div>
+
+        <div
+          class="setting-group"
+          style="
+            border-top: 1px solid var(--outline-variant);
+            padding-top: 16px;
+          "
+        >
+          <div class="flex-row gap-8">
+            <svg class="icon icon-sm text-on-variant">
+              <use href="#icon-info" />
+            </svg>
+            <span class="title-s" data-i18n="aboutTitle">Giới thiệu</span>
+          </div>
+          <p class="body-s text-on-variant" data-i18n="aboutBody">
+            Lịch âm dương theo phong cách Material Design 3.
+          </p>
+          <p class="body-s">
+            v1.0.0 · <span data-i18n="authorLine">Tạo bởi</span>
+            <strong>trongsigmaprovip</strong>
+          </p>
+          <p class="body-s text-on-variant" data-i18n="aiLine">
+            Thực hiện với sự hỗ trợ của Claude AI (Anthropic)
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================= MONTH PICKER DIALOG ============================= -->
+    <div
+      class="dialog"
+      id="monthPickerDialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="monthPickerTitle"
+    >
+      <div class="dialog__header">
+        <span class="title-l" id="monthPickerTitle" data-i18n="pickMonth"
+          >Chọn tháng & năm</span
+        >
+        <button
+          class="icon-btn"
+          id="closeMonthPickerBtn"
+          data-i18n-aria="close"
+          aria-label="Close"
+        >
+          <svg class="icon"><use href="#icon-close" /></svg>
+        </button>
+      </div>
+      <div class="dialog__body">
+        <div class="setting-group">
+          <span class="label-m text-on-variant" data-i18n="month">Tháng</span>
+          <div
+            class="hours-grid"
+            id="monthGridPicker"
+            style="grid-template-columns: repeat(3, 1fr)"
+          ></div>
+        </div>
+        <div class="setting-group">
+          <span class="label-m text-on-variant" data-i18n="year">Năm</span>
+          <div class="flex-row gap-12" style="justify-content: center">
+            <button class="icon-btn" id="yearMinusBtn" aria-label="-">
+              <svg class="icon"><use href="#icon-minus" /></svg>
+            </button>
+            <span
+              class="headline-s"
+              id="yearPickerValue"
+              style="min-width: 96px; text-align: center"
+              >2026</span
+            >
+            <button class="icon-btn" id="yearPlusBtn" aria-label="+">
+              <svg class="icon"><use href="#icon-plus" /></svg>
+            </button>
+          </div>
+        </div>
+        <button
+          class="btn btn-filled"
+          id="confirmMonthPickerBtn"
+          style="width: 100%"
+        >
+          <svg class="icon"><use href="#icon-check" /></svg>
+          <span data-i18n="apply">Xong</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="snackbar-host" id="snackbarHost"></div>
+
+    <script src="js/lunar.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
